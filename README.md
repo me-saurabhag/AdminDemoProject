@@ -10,8 +10,10 @@ A Laravel 13 playground for previewing the Blade components shipped by [reusable
 
 ## Install
 
+Because the framework package is sourced from its Git repository, resolve it and refresh composer.lock first:
+
 ```bash
-composer install
+composer update reusable-admin-ui/framework --with-dependencies
 npm install
 php artisan key:generate
 php artisan admin-ui:install
@@ -26,7 +28,7 @@ The package is currently required from the main branch of its Git repository (de
 ## Updating the framework package
 
 ```bash
-composer update reusable-admin-ui/framework
+composer update reusable-admin-ui/framework --with-dependencies
 php artisan admin-ui:install --force
 npm install
 npm run build
