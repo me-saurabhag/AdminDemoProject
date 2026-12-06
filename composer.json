@@ -2,16 +2,19 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Component playground for Reusable Admin UI Framework.",
     "keywords": [
         "laravel",
-        "framework"
+        "framework",
+        "admin-ui",
+        "playground"
     ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "reusable-admin-ui/framework": "dev-main"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -85,6 +88,12 @@
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/me-saurabhag/reusable-admin-ui"
+        }
+    ]
 }
