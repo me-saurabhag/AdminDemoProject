@@ -175,6 +175,88 @@ $componentMetadata += [
 'badge-warning'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to warning.']],
 ];
 
+
+$componentDescriptions = [
+    'accordion-item' => 'A single collapsible panel with a title, optional icon, open state and disabled state.',
+    'accordion' => 'Groups accordion items and controls whether one or multiple panels may remain expanded.',
+    'badge-neutral' => 'Neutral preset badge for secondary labels and low-emphasis statuses.',
+    'badge-success' => 'Success preset badge for completed and positive statuses.',
+    'badge-warning' => 'Warning preset badge for pending or attention-required statuses.',
+    'badge' => 'Configurable status badge with variant, appearance, size, dot and pill options.',
+    'button-group' => 'Groups related actions or view selectors into one aligned control.',
+    'button-outline' => 'Compact outline button preset for secondary actions.',
+    'button-primary' => 'Primary action button preset for submit and confirmation actions.',
+    'button' => 'Configurable action button with variants, appearances, sizes, loading state and icon slots.',
+    'card' => 'Content card with optional title, description, actions and footer regions.',
+    'checkbox' => 'Labeled checkbox input with checked, disabled and value states.',
+    'column' => 'Responsive grid column with configurable span at common breakpoints.',
+    'conversation-automation-health' => 'Dashboard summary of active conversations, unassigned conversations and automation health.',
+    'dashboard-hero-section' => 'Dashboard introduction area with title, supporting text, refresh context and summary statistics.',
+    'dashboard-overview' => 'Dashboard composition layout with activity and health content slots.',
+    'date-picker' => 'Date input with supported date bounds, disabled dates, help and validation states.',
+    'document-upload-card' => 'File upload field for common document formats with upload and clear labels.',
+    'dropdown-item' => 'Menu item for links, destructive actions, disabled items and dividers.',
+    'dropdown' => 'Positioned dropdown menu with required trigger and menu-content slots.',
+    'from-card' => 'Form section card with optional title and subtitle.',
+    'header' => 'Application header with page title, profile identity and config-driven action areas.',
+    'heading' => 'Semantic heading element with configurable level, visual size, weight and spacing.',
+    'icon-sprite' => 'Hidden inline SVG symbol definitions used by icon references.',
+    'icon' => 'Renders a named symbol from the published Admin UI SVG icon sprite.',
+    'id-card' => 'Identity card preview and download surface; generation is supplied by the host application.',
+    'image-upload-card' => 'Image upload field with preview, accepted formats and size guidance.',
+    'input-group' => 'Combines a control with optional leading and trailing addons.',
+    'input-outlined' => 'Outlined text input with label, help text and validation feedback.',
+    'input' => 'Form input with configurable type, size, appearance, spacing and validation feedback.',
+    'layout' => 'Page shell that composes sidebar, header, content and footer slots.',
+    'list-item' => 'Single list row with title, description, metadata and leading or trailing content.',
+    'list' => 'Ordered or unordered list with configurable appearance, marker, size and spacing.',
+    'messaging-activity-chart' => 'Displays incoming and outgoing messaging activity from supplied chart data.',
+    'nav-link' => 'Navigation link with optional icon and active-page styling.',
+    'offcanvas' => 'Bootstrap offcanvas panel for detail views and secondary form workflows.',
+    'pagination' => 'Renders navigation controls and summary for a Laravel paginator instance.',
+    'pill' => 'Compact rounded status label with variant, appearance, size and optional dot.',
+    'pin-input' => 'Multi-digit PIN field with masked entry and combined hidden form value.',
+    'profile-photo-upload' => 'Profile image input with preview and upload, change and remove labels.',
+    'radio' => 'Labeled radio input for selecting one value within a named group.',
+    'rich-text-editor' => 'Summernote rich-text field with configurable toolbar and optional host upload endpoint.',
+    'row' => 'Horizontal layout row with configurable gap between child elements.',
+    'select' => 'Styled select control with label, help text, validation feedback and option slot.',
+    'sidebar' => 'Responsive navigation sidebar with sections, active states and one-level submenus.',
+    'stack' => 'Vertical layout primitive with configurable gap, alignment and semantic element.',
+    'stat-card' => 'Dashboard metric card with multiple visual variants, trends and optional action link.',
+    'switch' => 'Labeled binary switch input with checked and disabled states.',
+    'table-cell' => 'Table cell primitive that can render a data cell or header cell.',
+    'table-empty-state' => 'Empty table row with title, description and optional icon or action slots.',
+    'table-head' => 'Semantic table header wrapper for table heading rows.',
+    'table-row' => 'Semantic table row wrapper for table cells.',
+    'table-toolbar' => 'Table heading, description and action area for table controls.',
+    'table' => 'Responsive table container with toolbar, caption, header, body and footer slots.',
+    'tag' => 'Compact label with optional remove control and status styling.',
+    'text' => 'Typography primitive for body, supporting and emphasized text.',
+    'textarea' => 'Multi-line form field with configurable rows, label, help and validation feedback.',
+];
+
+$attributeForwarding = [
+    'accordion-item', 'accordion', 'badge-neutral', 'badge-success', 'badge-warning', 'badge',
+    'button-group', 'button-outline', 'button-primary', 'button', 'card', 'checkbox', 'column',
+    'conversation-automation-health', 'dashboard-hero-section', 'dashboard-overview', 'date-picker',
+    'document-upload-card', 'dropdown-item', 'dropdown', 'from-card', 'heading', 'icon', 'id-card',
+    'image-upload-card', 'input-group', 'input-outlined', 'input', 'list-item', 'list',
+    'messaging-activity-chart', 'nav-link', 'offcanvas', 'pagination', 'pill', 'pin-input',
+    'profile-photo-upload', 'radio', 'rich-text-editor', 'row', 'select', 'stack', 'stat-card',
+    'switch', 'table-cell', 'table-head', 'table-row', 'table-toolbar', 'table', 'tag', 'text', 'textarea',
+];
+
+foreach ($components as $slug => &$component) {
+    if (isset($componentDescriptions[$slug])) {
+        $component['description'] = $componentDescriptions[$slug];
+    }
+    if (in_array($slug, $attributeForwarding, true)) {
+        $component['metadata']['attributes'] = 'The component forwards its Blade attribute bag to the rendered element; standard HTML attributes, class and data-* attributes can be supplied where valid for that element.';
+    }
+}
+unset($component);
+
 foreach ($components as $slug => &$component) {
     $component['metadata'] = $componentMetadata[$slug] ?? [
         'props' => [],
