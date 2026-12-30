@@ -26,6 +26,15 @@
     @case('input-group')
         <div class="playground-preview-form"><x-admin-ui::input-group><x-slot:prepend>https://</x-slot:prepend><x-admin-ui::input name="demo_url" placeholder="yourwebsite.com" /></x-admin-ui::input-group></div>
         @break
+    @case('badge-neutral')
+        <div class="playground-preview-row"><x-admin-ui::badge variant="neutral">Neutral</x-admin-ui::badge><x-admin-ui::badge variant="neutral" appearance="outline">Outline</x-admin-ui::badge></div>
+        @break
+    @case('badge-success')
+        <div class="playground-preview-row"><x-admin-ui::badge variant="success" dot>Success</x-admin-ui::badge><x-admin-ui::badge variant="success" appearance="solid">Completed</x-admin-ui::badge></div>
+        @break
+    @case('badge-warning')
+        <div class="playground-preview-row"><x-admin-ui::badge variant="warning" dot>Warning</x-admin-ui::badge><x-admin-ui::badge variant="warning" appearance="outline">Pending</x-admin-ui::badge></div>
+        @break
     @case('badge')
         <div class="playground-preview-row"><x-admin-ui::badge variant="success" dot>Active</x-admin-ui::badge><x-admin-ui::badge variant="warning">Pending</x-admin-ui::badge><x-admin-ui::badge variant="danger">Failed</x-admin-ui::badge><x-admin-ui::badge variant="info">Information</x-admin-ui::badge></div>
         @break
@@ -35,7 +44,7 @@
     @case('pill')
         <div class="playground-preview-row"><x-admin-ui::pill variant="success" dot>Published</x-admin-ui::pill><x-admin-ui::pill variant="warning" dot>In review</x-admin-ui::pill></div>
         @break
-    @case('form-card')
+    @case('from-card')
         <div class="playground-preview-form"><x-admin-ui::from-card title="Personal information" subtitle="Your basic account details"><x-admin-ui::input name="demo_name" label="Full name" value="Alex Morgan" /></x-admin-ui::from-card></div>
         @break
     @case('stat-card')
@@ -180,6 +189,12 @@
         @break
     @case('table-toolbar')
         <x-admin-ui::table-toolbar><x-slot:heading>Orders</x-slot:heading><x-slot:description>Manage recent orders</x-slot:description><x-slot:actions><x-admin-ui::button variant="primary" size="sm">Add order</x-admin-ui::button></x-slot:actions></x-admin-ui::table-toolbar>
+        @break
+    @case('rich-text-editor')
+        <div class="playground-preview-form">
+            <x-admin-ui::rich-text-editor name="demo_article_body" label="Article body" :height="220" placeholder="Write a sample article..." />
+            <p class="small text-muted mt-2 mb-0">Image upload is intentionally not enabled in this demo because no host upload endpoint is configured.</p>
+        </div>
         @break
     @case('text')
         <div class="d-flex flex-column gap-2"><x-admin-ui::text>Regular body text</x-admin-ui::text><x-admin-ui::text size="sm" color="muted">Muted supporting text</x-admin-ui::text><x-admin-ui::text weight="semibold">Emphasized text</x-admin-ui::text></div>
