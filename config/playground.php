@@ -172,7 +172,7 @@ $componentMetadata += [
 'badge-neutral'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to neutral.']],
 'badge-success'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to success.']],
 'badge-warning'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to warning.']],
-];
+]];
 
 
 $componentDescriptions = [
