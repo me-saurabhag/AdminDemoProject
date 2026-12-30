@@ -36,6 +36,28 @@ npm run build
 
 The --force option refreshes package-managed assets. The package installer intentionally does not overwrite the host's config/admin-ui.php or host-owned auth starter files.
 
+## Frontend dependencies and component runtime
+
+The Demo uses Bootstrap 5.3 CSS and the Bootstrap JavaScript bundle. The bundle
+includes Popper and is required for Bootstrap-powered interactions such as
+Offcanvas and data API triggers used by the component previews.
+
+The shared Admin UI runtime is loaded from the package-published
+`resources/js/vendor/admin-ui/admin-ui.js`. The Offcanvas bridge is a separate
+module and imports Bootstrap's Offcanvas API from the installed `bootstrap`
+npm dependency. Both are registered in `resources/js/app.js`.
+
+The Demo's required JavaScript entry points are:
+
+- `bootstrap/dist/js/bootstrap.bundle.min.js` — Bootstrap components and data API.
+- `./vendor/admin-ui/admin-ui.js` — Admin UI shell, dropdown and accordion interactions.
+- `./vendor/admin-ui/components/Offcanvas.js` — Admin UI Offcanvas form bridge.
+- `./playground.js` — Playground search and copy interactions.
+
+The package installer publishes the `vendor/admin-ui` source modules. After
+updating the framework package, run `php artisan admin-ui:install --force`,
+then `npm install` and `npm run build`.
+
 ## Playground
 - Search the component catalogue from the overview.
 - Open any component to see its live Blade preview.
