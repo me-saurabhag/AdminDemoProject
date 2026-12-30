@@ -166,7 +166,7 @@
         <x-admin-ui::offcanvas id="playground-demo-offcanvas" title="Quick details" subtitle="Example offcanvas panel"><p>Use this panel for forms, details or secondary workflows.</p></x-admin-ui::offcanvas>
         @break
     @case('pagination')
-        <div class="alert alert-light mb-0">Pagination requires a Laravel paginator instance. See the Blade usage example for how to pass a paginated query result into this component.</div>
+        <div class="w-100"><x-admin-ui::pagination :paginator="$paginator" /></div>
         @break
     @case('otp-modal')
         <div class="playground-preview-stack">
