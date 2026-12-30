@@ -5,6 +5,10 @@ import './vendor/admin-ui/admin-ui.js';
 // package entry, so Bootstrap and its data API share one module instance.
 import 'bootstrap';
 
+// Global dialog controllers exposed by the framework.
+import './vendor/admin-ui/dialogs/OtpManager.js';
+import './vendor/admin-ui/dialogs/StatusDialog.js';
+
 // Shared component modules used by the Playground previews.
 import './vendor/admin-ui/components/DatePicker.js';
 import './vendor/admin-ui/components/Offcanvas.js';
