@@ -28,7 +28,7 @@
                     @foreach ($items as $slug => $item)
                         <a
                             class="playground-component"
-                            href="{{ route('playground.components.show', $slug) }}"
+                            href="{{ route('playground.components.show', ['slug' => $slug]) }}"
                             data-component-card
                             data-search="{{ strtolower($item['name'].' '.$item['description'].' '.$group) }}"
                         >
@@ -50,7 +50,7 @@
                 <div class="playground-section-heading"><h2>Dialogs</h2><span>{{ count($dialogs) }} documentation pages</span></div>
                 <div class="playground-grid">
                     @foreach ($dialogs as $dialogSlug => $dialog)
-                        <a class="playground-component" href="{{ route('playground.dialogs.show', $dialogSlug) }}" data-component-card data-search="{{ strtolower($dialog['name'].' '.$dialog['description'].' dialogs') }}">
+                        <a class="playground-component" href="{{ route('playground.dialogs.show', ['slug' => $dialogSlug]) }}" data-component-card data-search="{{ strtolower($dialog['name'].' '.$dialog['description'].' dialogs') }}">
                             <span class="playground-component-icon">D</span>
                             <span class="playground-component-copy"><strong>{{ $dialog['name'] }}</strong><small>{{ $dialog['description'] }}</small></span>
                             <span class="playground-component-arrow" aria-hidden="true">↗</span>
