@@ -33,13 +33,17 @@
         ];
     }
 
+    $dialogItems = [];
     foreach (config('playground.documentation.dialogs', []) as $slug => $dialog) {
-        $sidebarItems[] = [
+        $dialogItems[] = [
             'label' => $dialog['name'],
             'icon' => 'grid',
             'url' => route('playground.dialogs.show', ['slug' => $slug]),
             'active' => request()->routeIs('playground.dialogs.show') && request()->route('slug') === $slug,
         ];
+    }
+    if ($dialogItems !== []) {
+        $sidebarItems[] = ['label' => 'Dialogs', 'icon' => 'grid', 'children' => $dialogItems];
     }
 
     $sidebarSections = [[
