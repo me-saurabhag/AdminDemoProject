@@ -30,7 +30,7 @@ Route::get('/playground/components/{slug}', function (string $slug) {
     );
 
     return view('playground.show', [
-        'component' => $component,
+        'componentData' => $component,
         'slug' => $slug,
         'paginator' => $paginator,
     ]);
