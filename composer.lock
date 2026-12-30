@@ -9812,7 +9812,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "reusable-admin-ui/framework": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
