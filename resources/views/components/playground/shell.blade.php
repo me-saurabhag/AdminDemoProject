@@ -9,7 +9,7 @@
 
     $sidebarItems = [[
         'label' => 'All Components',
-        'icon' => 'stroke-layout',
+        'icon' => 'grid',
         'url' => route('playground.index'),
         'active' => request()->routeIs('playground.index'),
     ]];
@@ -20,7 +20,7 @@
         foreach ($components as $slug => $component) {
             $children[] = [
                 'label' => $component['name'],
-                'icon' => 'stroke-layout',
+                'icon' => 'grid',
                 'url' => route('playground.components.show', ['slug' => $slug]),
                 'active' => $activeSlug === $slug,
             ];
@@ -28,7 +28,7 @@
 
         $sidebarItems[] = [
             'label' => $group,
-            'icon' => 'stroke-layout',
+            'icon' => 'grid',
             'children' => $children,
         ];
     }
