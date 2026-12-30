@@ -3280,12 +3280,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/me-saurabhag/reusable-admin-ui.git",
-                "reference": "29286a5928ce0834001102b759b4d5dd9c362be8"
+                "reference": "e2ec5fd3629bfba8248b9de79de9508c2ee7754d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/me-saurabhag/reusable-admin-ui/zipball/29286a5928ce0834001102b759b4d5dd9c362be8",
-                "reference": "29286a5928ce0834001102b759b4d5dd9c362be8",
+                "url": "https://api.github.com/repos/me-saurabhag/reusable-admin-ui/zipball/e2ec5fd3629bfba8248b9de79de9508c2ee7754d",
+                "reference": "e2ec5fd3629bfba8248b9de79de9508c2ee7754d",
                 "shasum": ""
             },
             "require": {
@@ -3317,7 +3317,7 @@
                 "bootstrap",
                 "ui-components"
             ],
-            "time": "2026-12-30T15:24:36Z",
+            "time": "2026-12-30T15:30:29Z",
             "notification-url": "https://packagist.org/downloads/"
         },
         {
