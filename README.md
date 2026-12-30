@@ -10,16 +10,20 @@ A Laravel 13 playground for previewing the Blade components shipped by [reusable
 
 ## Install
 
-Because the framework package is sourced from its Git repository, resolve it and refresh composer.lock first:
-
 ```bash
-composer update reusable-admin-ui/framework --with-dependencies
+composer install
 npm install
 php artisan key:generate
 php artisan admin-ui:install
 npm run build
 php artisan serve
 ```
+
+The committed `composer.lock` pins the framework package to a specific Git
+commit so a fresh clone installs the same framework revision. To deliberately
+move the Demo to the latest framework `main` revision, run
+`composer update reusable-admin-ui/framework --with-dependencies` and commit
+the resulting `composer.lock` update.
 
 Open http://127.0.0.1:8000/playground.
 
