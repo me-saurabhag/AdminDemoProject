@@ -1,8 +1,8 @@
-<x-playground.shell :title="$component['name'].' · Component Library'" :active-slug="$slug">
+<x-playground.shell :title="$componentData['name'].' · Component Library'" :active-slug="$slug">
     <div class="playground-page">
         <a class="playground-back" href="{{ route('playground.index') }}">← All components</a>
         <div class="playground-heading playground-heading--detail">
-            <div><span class="playground-eyebrow">{{ $component['group'] }}</span><h1>{{ $component['name'] }}</h1><p>{{ $component['description'] }}</p></div>
+            <div><span class="playground-eyebrow">{{ $componentData['group'] }}</span><h1>{{ $componentData['name'] }}</h1><p>{{ $componentData['description'] }}</p></div>
         </div>
 
         <section class="playground-panel">
@@ -12,10 +12,10 @@
 
         <section class="playground-panel">
             <div class="playground-panel-heading"><div><h2>Blade usage</h2><p>Copy this snippet into your Laravel Blade view.</p></div><button class="playground-copy" type="button" data-copy-target="blade-snippet">Copy code</button></div>
-            <pre class="playground-code"><code id="blade-snippet">{{ $component['snippet'] }}</code></pre>
+            <pre class="playground-code"><code id="blade-snippet">{{ $componentData['snippet'] }}</code></pre>
         </section>
 
-        @php($metadata = $component['metadata'] ?? [])
+        @php($metadata = $componentData['metadata'] ?? [])
         <section class="playground-panel">
             <div class="playground-panel-heading"><div><h2>Properties & API</h2><p>Properties are taken from the component's Blade source.</p></div></div>
             @if (!empty($metadata['props']))
