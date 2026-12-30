@@ -5,11 +5,11 @@
 
 @php
     $catalog = config('playground.components', []);
-    $groupedComponents = collect($catalog)->groupBy('group');
+    $groupedComponents = collect($catalog)->groupBy('group', preserveKeys: true);
 
     $sidebarItems = [[
         'label' => 'All Components',
-        'icon' => 'grid',
+        'icon' => 'stroke-grid',
         'url' => route('playground.index'),
         'active' => request()->routeIs('playground.index'),
     ]];
@@ -20,7 +20,7 @@
         foreach ($components as $slug => $component) {
             $children[] = [
                 'label' => $component['name'],
-                'icon' => 'grid',
+                'icon' => 'stroke-circle',
                 'url' => route('playground.components.show', ['slug' => $slug]),
                 'active' => $activeSlug === $slug,
             ];
@@ -28,7 +28,19 @@
 
         $sidebarItems[] = [
             'label' => $group,
-            'icon' => 'grid',
+            'icon' => match ($group) {
+                'Actions' => 'stroke-zap',
+                'Dashboard' => 'stroke-bar-chart-2',
+                'Feedback' => 'stroke-message-circle',
+                'Forms' => 'stroke-edit-3',
+                'Layout' => 'stroke-layout',
+                'Lists & Tables' => 'stroke-list',
+                'Navigation' => 'stroke-navigation',
+                'Typography' => 'stroke-type',
+                'Uploads & Identity' => 'stroke-upload-cloud',
+                'Utilities' => 'stroke-settings',
+                default => 'stroke-folder',
+            },
             'children' => $children,
         ];
     }
@@ -37,13 +49,13 @@
     foreach (config('playground.documentation.dialogs', []) as $slug => $dialog) {
         $dialogItems[] = [
             'label' => $dialog['name'],
-            'icon' => 'grid',
+            'icon' => 'stroke-message-square',
             'url' => route('playground.dialogs.show', ['slug' => $slug]),
             'active' => request()->routeIs('playground.dialogs.show') && request()->route('slug') === $slug,
         ];
     }
     if ($dialogItems !== []) {
-        $sidebarItems[] = ['label' => 'Dialogs', 'icon' => 'grid', 'children' => $dialogItems];
+        $sidebarItems[] = ['label' => 'Dialogs', 'icon' => 'stroke-message-square', 'children' => $dialogItems];
     }
 
     $sidebarSections = [[
