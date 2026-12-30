@@ -74,3 +74,44 @@ then `npm install` and `npm run build`.
 - Open any component to see its live Blade preview.
 - Copy the Blade usage example.
 - Search shortcut: /.
+
+
+## Component documentation
+
+The catalogue documents the framework's 57 Blade component views, grouped by
+purpose. Each component detail page includes a rendered preview, a practical
+Blade example, source-audited properties and defaults, slots, and applicable
+integration notes. The `Heading` and `Text` components are grouped under
+Typography.
+
+The OTP Modal and Status Dialog are global view partials, not Blade components.
+They have separate documentation pages and are mounted once by the Playground
+layout. Their JavaScript controllers are imported from the package-published
+`resources/js/vendor/admin-ui/dialogs` modules.
+
+- OTP dialog: `window.AdminUiOtpManager` is the browser class. Create an
+  instance after the page has loaded and call `open({...})`. Supply host-owned
+  `onVerify(otp)` and `onResend()` callbacks; the framework does not call
+  application APIs itself.
+- Status dialog: use `window.AdminUiStatusDialog.success({...})`,
+  `.failed({...})`, `.pending({...})`, `.warning({...})`, or
+  `.location({...})`. The host supplies any required action callbacks.
+
+Dialog previews use presentation-only callbacks. They do not submit data,
+verify OTPs, or mutate application records.
+
+## Local verification checklist
+
+After installation and asset publishing:
+
+1. Open the catalogue and confirm all component groups appear.
+2. Open each component page and check that the preview renders without a
+   Blade exception.
+3. Test search, copy-code, dropdown, accordion, date picker, offcanvas,
+   PIN input and removable tag behavior.
+4. Open OTP and Status Dialog previews and check their presentation states.
+5. Check the layout at desktop and mobile widths.
+6. Run `php artisan route:list`, `php artisan view:cache`,
+   `npm run build` and `php artisan test` locally.
+
+The framework package source remains unchanged in this documentation phase.
