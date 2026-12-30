@@ -57,7 +57,7 @@ The Demo loads these package modules from the files published by
 - `admin-ui.js` — shared Admin UI shell, dropdown and accordion behavior.
 - `components/DatePicker.js` — Date Picker preview behavior.
 - `components/Offcanvas.js` — Bootstrap-backed Admin UI Offcanvas bridge.
-- `components/IdCard.js` — ID Card download behavior and Host callback hook.
+- `components/IdCard.js` — ID Card download behavior; generation requires a Host-provided callback.
 - `inputs/PinInput.js` — digit navigation, paste and hidden value synchronization.
 
 Pin Input and ID Card helpers are initialized by the Demo entry point.
