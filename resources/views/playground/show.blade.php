@@ -32,6 +32,13 @@
             @else
                 <p class="mb-0 text-muted">Detailed property reference is pending source verification.</p>
             @endif
+            @if (!empty($metadata['attributes']))
+                <h3 class="h6 mt-4">HTML attributes</h3>
+                <p class="mb-0">{{ $metadata['attributes'] }}</p>
+            @endif
+            @if (!empty($metadata['metadata_status']))
+                <p class="small text-muted mb-0">{{ $metadata['metadata_status'] }}</p>
+            @endif
             @if (!empty($metadata['slots']))
                 <h3 class="h6 mt-4">Slots</h3>
                 <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Slot</th><th>Purpose</th></tr></thead><tbody>
