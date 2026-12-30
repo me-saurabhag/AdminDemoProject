@@ -38,24 +38,31 @@ The --force option refreshes package-managed assets. The package installer inten
 
 ## Frontend dependencies and component runtime
 
-The Demo uses Bootstrap 5.3 CSS and the Bootstrap JavaScript bundle. The bundle
-includes Popper and is required for Bootstrap-powered interactions such as
-Offcanvas and data API triggers used by the component previews.
+The Demo uses Bootstrap 5.3 for its CSS and JavaScript component system.
+The package installer registers Bootstrap CSS and the base Admin UI styles
+in `resources/css/app.css`. The Demo additionally imports the standalone
+Offcanvas, Pin Input and Pagination component styles used by its component
+previews.
 
-The shared Admin UI runtime is loaded from the package-published
-`resources/js/vendor/admin-ui/admin-ui.js`. The Offcanvas bridge is a separate
-module and imports Bootstrap's Offcanvas API from the installed `bootstrap`
-npm dependency. Both are registered in `resources/js/app.js`.
+Bootstrap JavaScript is loaded through the `bootstrap` ESM entry in
+`resources/js/app.js`. The explicit `@popperjs/core` dependency satisfies
+Bootstrap plugins that require Popper. Do not also load
+`bootstrap.bundle.min.js`: the Admin UI Offcanvas bridge imports
+`Offcanvas` from the same `bootstrap` ESM package, and Vite can share that
+module instance with Bootstrap's data API.
 
-The Demo's required JavaScript entry points are:
+The Demo loads these package modules from the files published by
+`php artisan admin-ui:install`:
 
-- `bootstrap/dist/js/bootstrap.bundle.min.js` — Bootstrap components and data API.
-- `./vendor/admin-ui/admin-ui.js` — Admin UI shell, dropdown and accordion interactions.
-- `./vendor/admin-ui/components/Offcanvas.js` — Admin UI Offcanvas form bridge.
-- `./playground.js` — Playground search and copy interactions.
+- `admin-ui.js` — shared Admin UI shell, dropdown and accordion behavior.
+- `components/DatePicker.js` — Date Picker preview behavior.
+- `components/Offcanvas.js` — Bootstrap-backed Admin UI Offcanvas bridge.
+- `components/IdCard.js` — ID Card download behavior and Host callback hook.
+- `inputs/PinInput.js` — digit navigation, paste and hidden value synchronization.
 
-The package installer publishes the `vendor/admin-ui` source modules. After
-updating the framework package, run `php artisan admin-ui:install --force`,
+Pin Input and ID Card helpers are initialized by the Demo entry point.
+Date Picker and Offcanvas retain their package-provided automatic initialization.
+After updating the framework package, run `php artisan admin-ui:install --force`,
 then `npm install` and `npm run build`.
 
 ## Playground
