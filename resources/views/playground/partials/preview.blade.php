@@ -157,6 +157,19 @@
     @case('pagination')
         <div class="alert alert-light mb-0">Pagination requires a Laravel paginator instance. See the Blade usage example for how to pass a paginated query result into this component.</div>
         @break
+    @case('otp-modal')
+        <div class="playground-preview-stack">
+            <p class="mb-0">The OTP modal is a global dialog partial. Open it to inspect its presentation; verification and resend actions are demo callbacks only.</p>
+            <div><x-admin-ui::button type="button" data-playground-open-otp>Open OTP dialog</x-admin-ui::button></div>
+        </div>
+        @break
+    @case('status-dialog')
+        <div class="playground-preview-row">
+            <x-admin-ui::button type="button" data-playground-status="success">Success</x-admin-ui::button>
+            <x-admin-ui::button type="button" variant="danger" data-playground-status="failed">Failed</x-admin-ui::button>
+            <x-admin-ui::button type="button" variant="warning" data-playground-status="warning">Warning</x-admin-ui::button>
+        </div>
+        @break
     @case('pin-input')
         <div class="playground-preview-form"><x-admin-ui::pin-input name="demo_pin" label="Enter transaction PIN" description="Enter the 6-digit PIN to continue." :length="6" /></div>
         @break
