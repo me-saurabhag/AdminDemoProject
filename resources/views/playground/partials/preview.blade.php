@@ -100,7 +100,7 @@
         @break
     @case('dropdown')
         <x-admin-ui::dropdown>
-            <x-slot:trigger><x-admin-ui::button variant="secondary">Open actions ▾</x-admin-ui::button></x-slot:trigger>
+            <x-slot:trigger><x-admin-ui::button variant="secondary" data-rai-dropdown-toggle>Open actions ▾</x-admin-ui::button></x-slot:trigger>
             <x-admin-ui::dropdown-item href="#edit">Edit profile</x-admin-ui::dropdown-item>
             <x-admin-ui::dropdown-item href="#duplicate">Duplicate</x-admin-ui::dropdown-item>
             <x-admin-ui::dropdown-item divider />
