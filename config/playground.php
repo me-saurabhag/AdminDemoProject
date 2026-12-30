@@ -247,6 +247,7 @@ $attributeForwarding = [
     'switch', 'table-cell', 'table-head', 'table-row', 'table-toolbar', 'table', 'tag', 'text', 'textarea',
 ];
 
+$componentMetadata['icon-sprite'] = ['props' => [], 'slots' => [], 'notes' => ['Hidden SVG symbol sprite; normally included once by the layout and referenced by Icon and Sidebar.']];
 $componentMetadata['badge-neutral'] = ['props' => [], 'slots' => ['default' => 'Badge label'], 'notes' => ['Preset badge component; neutral appearance is fixed.']];
 $componentMetadata['badge-success'] = ['props' => [], 'slots' => ['default' => 'Badge label'], 'notes' => ['Preset badge component; success appearance is fixed.']];
 $componentMetadata['badge-warning'] = ['props' => [], 'slots' => ['default' => 'Badge label'], 'notes' => ['Preset badge component; warning appearance is fixed.']];
@@ -261,7 +262,7 @@ foreach ($components as $slug => &$component) {
     // Blade components consistently use the attribute bag for host-provided
     // HTML attributes; document that alongside component-specific props.
     if ($slug !== 'icon-sprite') {
-        $component['metadata']['attributes'] ??= 'Additional HTML attributes (including class and id where applicable) are forwarded to the component root element.';
+        $component['metadata']['attributes'] ??= 'Additional HTML attributes are forwarded through the Blade attribute bag to the rendered component element.';
     }
 }
 unset($component);
