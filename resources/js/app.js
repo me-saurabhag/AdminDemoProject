@@ -1,5 +1,7 @@
 // Reusable Admin UI shared shell runtime.
 import './vendor/admin-ui/admin-ui.js';
+import './vendor/admin-ui/dialogs/OtpManager.js';
+import './vendor/admin-ui/dialogs/StatusDialog.js';
 
 // Load Bootstrap's ESM entry once. Component bridges import from the same
 // package entry, so Bootstrap and its data API share one module instance.
