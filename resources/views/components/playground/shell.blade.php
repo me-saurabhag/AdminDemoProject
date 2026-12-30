@@ -67,4 +67,7 @@
     </x-slot:header>
 
     {{ $slot }}
+
+    @include('admin-ui::dialogs.otp-modal')
+    @include('admin-ui::dialogs.status-dialog')
 </x-admin-ui::layout>
