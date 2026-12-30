@@ -22,8 +22,8 @@ function initializeDemoComponents() {
         container.dataset.raiPinInputInitialized = 'true';
     });
 
-    // ID Card generation remains Host-owned. The helper enables the component's
-    // download behavior and provides the event hook for a Host generate action.
+    // ID Card download behavior is wired here. Generation remains inactive until
+    // the Host supplies an onGenerate callback backed by its own application flow.
     if (!window.adminUiDemoIdCard) {
         window.adminUiDemoIdCard = new AdminUiIdCard({ root: document });
     }
