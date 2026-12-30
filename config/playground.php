@@ -133,7 +133,7 @@ $componentMetadata = [
     'table-toolbar' => ['props' => [], 'slots' => ['heading' => 'Toolbar heading', 'description' => 'Toolbar description', 'actions' => 'Toolbar actions']],
     'table' => ['props' => [['name' => 'appearance', 'default' => 'default'], ['name' => 'size', 'default' => 'md'], ['name' => 'hoverable', 'default' => 'true'], ['name' => 'striped, responsive, flush', 'default' => 'false / true / false']], 'slots' => ['heading' => 'Table heading', 'description' => 'Table description', 'header' => 'Table header markup', 'default' => 'Table body markup']],
     'textarea' => ['props' => [['name' => 'name', 'default' => 'required'], ['name' => 'label, id', 'default' => 'null'], ['name' => 'value', 'default' => 'null'], ['name' => 'rows', 'default' => '4'], ['name' => 'size', 'default' => 'md'], ['name' => 'required', 'default' => 'false'], ['name' => 'help, error', 'default' => 'null'], ['name' => 'appearance', 'default' => 'outline'], ['name' => 'm, mt, mb, ms, me, mx, my', 'default' => 'null']], 'slots' => []],
-
+];
 
 $componentMetadata += [
 'checkbox'=>['props'=>[['name'=>'name, label','default'=>'required'],['name'=>'value','default'=>'1'],['name'=>'checked, disabled','default'=>'false'],['name'=>'id','default'=>'generated']],'slots'=>[]],
@@ -172,7 +172,7 @@ $componentMetadata += [
 'badge-neutral'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to neutral.']],
 'badge-success'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to success.']],
 'badge-warning'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to warning.']],
-]];
+];
 
 
 $componentDescriptions = [
