@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "644982d61768dde4b68efe594e5b406d",
+    "content-hash": "a33120f3ce817c0885290113c19f9dae",
     "packages": [
         {
             "name": "brick/math",
@@ -3273,6 +3273,52 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.10.0"
             },
             "time": "2026-11-14T23:23:20+00:00"
+        },
+        {
+            "name": "reusable-admin-ui/framework",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/me-saurabhag/reusable-admin-ui.git",
+                "reference": "29286a5928ce0834001102b759b4d5dd9c362be8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/me-saurabhag/reusable-admin-ui/zipball/29286a5928ce0834001102b759b4d5dd9c362be8",
+                "reference": "29286a5928ce0834001102b759b4d5dd9c362be8",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3",
+                "illuminate/support": "^13.0",
+                "illuminate/view": "^13.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "ReusableAdminUi\\AdminUiServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ReusableAdminUi\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Reusable Blade-based admin UI components for Laravel applications.",
+            "keywords": [
+                "laravel",
+                "admin-ui",
+                "blade",
+                "bootstrap",
+                "ui-components"
+            ],
+            "time": "2026-12-30T15:24:36Z",
+            "notification-url": "https://packagist.org/downloads/"
         },
         {
             "name": "symfony/clock",
