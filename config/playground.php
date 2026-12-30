@@ -118,7 +118,7 @@ return [
                 'name' => 'OTP Modal',
                 'description' => 'Global OTP verification dialog partial. Include it once in the page layout; the host application supplies verification and resend callbacks.',
                 'include' => "@include('admin-ui::dialogs.otp-modal')",
-                'api' => 'new window.AdminUiOtpManager({ otpLength: 6, timer: 120 }).open({ mobile: '+91 98765 43210', onVerify: async otp => { /* call host verification endpoint */ }, onResend: async () => { /* call host resend endpoint */ } });',
+                'api' => "new window.AdminUiOtpManager({ otpLength: 6, timer: 120 }).open({ mobile: '+91 98765 43210', onVerify: async otp => { /* call host verification endpoint */ }, onResend: async () => { /* call host resend endpoint */ } });",
                 'props' => [],
                 'notes' => ['OTP length is configured in admin-ui.auth.otp_dialog.otp_length and clamped to 4–8.', 'Resend timer is configured in admin-ui.auth.otp_dialog.resend_timer.', 'The framework does not implement OTP API calls; the host provides onVerify and onResend callbacks.'],
             ],
