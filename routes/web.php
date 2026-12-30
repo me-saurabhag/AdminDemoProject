@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/playground');
@@ -15,9 +16,23 @@ Route::get('/playground/components/{slug}', function (string $slug) {
     $component = config("playground.components.{$slug}");
     abort_unless($component, 404);
 
+    $page = max(1, (int) request()->query('page', 1));
+    $sampleRecords = collect(range(1, 42))->map(fn (int $number) => [
+        'id' => $number,
+        'label' => 'Sample record ' . $number,
+    ]);
+    $paginator = new LengthAwarePaginator(
+        $sampleRecords->forPage($page, 5)->values(),
+        $sampleRecords->count(),
+        5,
+        $page,
+        ['path' => route('playground.components.show', ['slug' => $slug]), 'query' => request()->query()]
+    );
+
     return view('playground.show', [
         'component' => $component,
         'slug' => $slug,
+        'paginator' => $paginator,
     ]);
 })->name('playground.components.show');
 
