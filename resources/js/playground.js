@@ -82,6 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 success: { title: 'Changes saved', message: 'The demo status dialog is working.' },
                 failed: { title: 'Example failure', message: 'This is a presentation-only failure state.' },
                 warning: { title: 'Confirm action', message: 'This warning dialog demonstrates its secondary action.', onYes: () => {}, onCancel: () => {} },
+                pending: { title: 'Request pending', message: 'This is a presentation-only pending state.' },
+                location: { title: 'Location permission', message: 'This is a presentation-only location state.' },
             };
             StatusDialog[type]?.(examples[type]);
         }
