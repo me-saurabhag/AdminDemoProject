@@ -135,11 +135,51 @@ $componentMetadata = [
     'table' => ['props' => [['name' => 'appearance', 'default' => 'default'], ['name' => 'size', 'default' => 'md'], ['name' => 'hoverable', 'default' => 'true'], ['name' => 'striped, responsive, flush', 'default' => 'false / true / false']], 'slots' => ['heading' => 'Table heading', 'description' => 'Table description', 'header' => 'Table header markup', 'default' => 'Table body markup']],
     'textarea' => ['props' => [['name' => 'name', 'default' => 'required'], ['name' => 'label, id', 'default' => 'null'], ['name' => 'value', 'default' => 'null'], ['name' => 'rows', 'default' => '4'], ['name' => 'size', 'default' => 'md'], ['name' => 'required', 'default' => 'false'], ['name' => 'help, error', 'default' => 'null'], ['name' => 'appearance', 'default' => 'outline'], ['name' => 'm, mt, mb, ms, me, mx, my', 'default' => 'null']], 'slots' => []],
 
+
+$componentMetadata += [
+'checkbox'=>['props'=>[['name'=>'name, label','default'=>'required'],['name'=>'value','default'=>'1'],['name'=>'checked, disabled','default'=>'false'],['name'=>'id','default'=>'generated']],'slots'=>[]],
+'column'=>['props'=>[['name'=>'span','default'=>'12'],['name'=>'sm, md, lg','default'=>'null']],'slots'=>['default'=>'Column content']],
+'conversation-automation-health'=>['props'=>[['name'=>'activeConversations, unassignedConversations, automationSuccessPercent, failedRunsToday','default'=>'0'],['name'=>'title','default'=>'Conversation & Automation Health']],'slots'=>[]],
+'dashboard-hero-section'=>['props'=>[['name'=>'title','default'=>'required'],['name'=>'subtitle, refreshedAt, date','default'=>'null'],['name'=>'stats','default'=>'[]'],['name'=>'ariaLabel','default'=>'Dashboard overview']],'slots'=>[]],
+'dashboard-overview'=>['props'=>[],'slots'=>['activity'=>'Messaging activity chart','health'=>'Conversation and automation health']],
+'document-upload-card'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, id','default'=>'null'],['name'=>'accept','default'=>'.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv'],['name'=>'uploadText','default'=>'Upload Document'],['name'=>'clearText','default'=>'Clear'],['name'=>'placeholderText','default'=>'No document selected'],['name'=>'required','default'=>'false']],'slots'=>[]],
+'header'=>['props'=>[['name'=>'title','default'=>'Dashboard'],['name'=>'subtitle','default'=>'null'],['name'=>'profileName','default'=>'Administrator'],['name'=>'profileRole','default'=>'Admin'],['name'=>'profileInitials','default'=>'AD'],['name'=>'profileAvatar','default'=>'null'],['name'=>'cardData','default'=>'[]']],'slots'=>[],'notes'=>['Header actions and info cards are controlled by admin-ui.header configuration.']],
+'icon-sprite'=>['props'=>[],'slots'=>[],'notes'=>['Hidden SVG symbol sprite; normally included once by the layout.']],
+'icon'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'size','default'=>'24'],['name'=>'title','default'=>'null']],'slots'=>[],'attributes'=>'Additional SVG attributes and classes are forwarded.'],
+'id-card'=>['props'=>[['name'=>'imageUrl','default'=>'null'],['name'=>'orientation','default'=>'portrait'],['name'=>'title','default'=>'Identity Card'],['name'=>'emptyMessage','default'=>'ID card is not generated. Kindly Generate ID Card and then download.'],['name'=>'downloadLabel','default'=>'Download ID Card'],['name'=>'generateLabel','default'=>'Generate ID Card'],['name'=>'downloadFilename','default'=>'id-card']],'slots'=>[],'notes'=>['Generation requires a host-provided callback; the component does not generate identity data itself.']],
+'image-upload-card'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, subtitle, id','default'=>'null'],['name'=>'accept','default'=>'image/jpeg,image/png'],['name'=>'image, placeholderImage','default'=>'null'],['name'=>'placeholderAlt','default'=>'Document image placeholder'],['name'=>'formatsText','default'=>'JPG, PNG'],['name'=>'maxSize','default'=>'Max 5 MB'],['name'=>'uploadText','default'=>'Upload'],['name'=>'required','default'=>'false']],'slots'=>[]],
+'input-outlined'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, id, value, help, error','default'=>'null'],['name'=>'type','default'=>'text'],['name'=>'required','default'=>'false']],'slots'=>[]],
+'input'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, id, value, help, error','default'=>'null'],['name'=>'type','default'=>'text'],['name'=>'size','default'=>'md'],['name'=>'appearance','default'=>'outline'],['name'=>'required','default'=>'false'],['name'=>'m, mt, mb, ms, me, mx, my','default'=>'null']],'slots'=>[]],
+'layout'=>['props'=>[['name'=>'title','default'=>'config(app.name)'],['name'=>'theme','default'=>'null; light supported']],'slots'=>['sidebar'=>'Sidebar shell','header'=>'Header shell','default'=>'Page content','footer'=>'Optional footer'],'notes'=>['Bootstrap JS is included by default unless admin-ui.include_bootstrap is disabled.']],
+'list-item'=>['props'=>[['name'=>'title, description, meta, variant','default'=>'null']],'slots'=>['default'=>'Item content','leading'=>'Leading icon or avatar','trailing'=>'Trailing content']],
+'list'=>['props'=>[['name'=>'type','default'=>'unordered'],['name'=>'appearance','default'=>'default'],['name'=>'size','default'=>'md'],['name'=>'marker','default'=>'none'],['name'=>'gap','default'=>'md']],'slots'=>['default'=>'List items']],
+'messaging-activity-chart'=>['props'=>[['name'=>'activity','default'=>'[]'],['name'=>'title','default'=>'Messaging Activity'],['name'=>'subtitle','default'=>'Incoming and outgoing messages'],['name'=>'ariaLabel','default'=>'null']],'slots'=>[]],
+'nav-link'=>['props'=>[['name'=>'href','default'=>'#'],['name'=>'icon','default'=>'•'],['name'=>'active','default'=>'false']],'slots'=>['default'=>'Link label']],
+'profile-photo-upload'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, subtitle, id','default'=>'null'],['name'=>'accept','default'=>'image/jpeg,image/png'],['name'=>'image','default'=>'null'],['name'=>'formatsText','default'=>'JPG, PNG'],['name'=>'maxSize','default'=>'Max 5 MB'],['name'=>'uploadText','default'=>'Upload photo'],['name'=>'changeText','default'=>'Change photo'],['name'=>'removeText','default'=>'Remove'],['name'=>'required','default'=>'false']],'slots'=>[]],
+'radio'=>['props'=>[['name'=>'name, label, value','default'=>'required'],['name'=>'checked, disabled','default'=>'false'],['name'=>'id','default'=>'generated']],'slots'=>[]],
+'row'=>['props'=>[['name'=>'gap','default'=>'1.25rem']],'slots'=>['default'=>'Row columns']],
+'select'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, id, help, error','default'=>'null'],['name'=>'size','default'=>'md'],['name'=>'appearance','default'=>'outline'],['name'=>'required','default'=>'false'],['name'=>'m, mt, mb, ms, me, mx, my','default'=>'null']],'slots'=>['default'=>'Option elements']],
+'sidebar'=>['props'=>[['name'=>'sections','default'=>'config(admin-ui.sidebar.sections)'],['name'=>'brandName, brandUrl, brandLogo, brandLogoSmall','default'=>'admin-ui configuration']],'slots'=>['brand'=>'Custom brand area'],'notes'=>['Menu item keys: label, icon, route, url, active, tooltip, children. One submenu level is supported. Visibility is not authorization.']],
+'stack'=>['props'=>[['name'=>'gap','default'=>'3; values 0,1,2,3,4,5,6,8,10,12,16'],['name'=>'align','default'=>'stretch; start,center,end,stretch'],['name'=>'as','default'=>'div; div,section,nav,aside']],'slots'=>['default'=>'Stacked content']],
+'stat-card'=>['props'=>[['name'=>'variant','default'=>'revenue'],['name'=>'title, value, icon, trend, trendLabel, badge','default'=>'null'],['name'=>'primaryLabel, primaryValue, secondaryLabel, secondaryValue','default'=>'null'],['name'=>'href, height','default'=>'null'],['name'=>'trendVariant','default'=>'success'],['name'=>'iconVariant','default'=>'primary']],'slots'=>[]],
+'switch'=>['props'=>[['name'=>'name, label','default'=>'required'],['name'=>'checked, disabled','default'=>'false'],['name'=>'id','default'=>'generated']],'slots'=>[]],
+'table-cell'=>['props'=>[['name'=>'as','default'=>'td'],['name'=>'scope, align, width','default'=>'null']],'slots'=>['default'=>'Cell content']],
+'table-empty-state'=>['props'=>[['name'=>'title','default'=>'No records found'],['name'=>'description','default'=>'There are no records to display right now.'],['name'=>'colspan','default'=>'1']],'slots'=>[]],
+'table-head'=>['props'=>[],'slots'=>['default'=>'Table header rows']],
+'table-row'=>['props'=>[],'slots'=>['default'=>'Table cells']],
+'table-toolbar'=>['props'=>[],'slots'=>['heading'=>'Toolbar heading','description'=>'Supporting text','actions'=>'Toolbar actions','default'=>'Additional toolbar content']],
+'table'=>['props'=>[['name'=>'appearance','default'=>'default; default,bordered,minimal'],['name'=>'size','default'=>'md; sm,md,lg'],['name'=>'hoverable','default'=>'true'],['name'=>'striped, responsive, flush','default'=>'false / true / false']],'slots'=>['heading'=>'Table heading','description'=>'Table description','actions'=>'Toolbar actions','caption'=>'Table caption','header'=>'Table header row markup','default'=>'Table body rows','footer'=>'Footer content']],
+'textarea'=>['props'=>[['name'=>'name','default'=>'required'],['name'=>'label, id, value, help, error','default'=>'null'],['name'=>'rows','default'=>'4'],['name'=>'size','default'=>'md'],['name'=>'required','default'=>'false'],['name'=>'appearance','default'=>'outline'],['name'=>'m, mt, mb, ms, me, mx, my','default'=>'null']],'slots'=>[]],
+'badge-neutral'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to neutral.']],
+'badge-success'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to success.']],
+'badge-warning'=>['props'=>[],'slots'=>['default'=>'Badge label'],'notes'=>['Preset wrapper; variant is fixed to warning.']],
+];
+
 foreach ($components as $slug => &$component) {
     $component['metadata'] = $componentMetadata[$slug] ?? [
         'props' => [],
         'slots' => [],
-        'metadata_status' => 'Source audit pending',
+        'metadata_status' => 'No explicit props declared; inspect the component description and slots below.',
     ];
 }
 unset($component);
