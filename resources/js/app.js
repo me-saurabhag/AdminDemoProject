@@ -1,13 +1,10 @@
 // Reusable Admin UI shared shell runtime.
 import './vendor/admin-ui/admin-ui.js';
-import './vendor/admin-ui/dialogs/OtpManager.js';
-import './vendor/admin-ui/dialogs/StatusDialog.js';
 
 // Load Bootstrap's ESM entry once. Component bridges import from the same
 // package entry, so Bootstrap and its data API share one module instance.
 import 'bootstrap';
 
-// Global dialog controllers exposed by the framework.
 // Shared component modules used by the Playground previews.
 import './vendor/admin-ui/components/DatePicker.js';
 import './vendor/admin-ui/components/Offcanvas.js';
