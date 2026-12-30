@@ -18,7 +18,7 @@
             <span class="playground-hint">Select a component to view its preview and usage.</span>
         </div>
 
-        @foreach (collect($catalog)->groupBy('group') as $group => $items)
+        @foreach (collect($catalog)->groupBy('group', preserveKeys: true) as $group => $items)
             <section class="playground-section" data-component-group>
                 <div class="playground-section-heading">
                     <h2>{{ $group }}</h2>
