@@ -82,8 +82,8 @@
                     </div>
                 @endif
             </section>
+        @endif
 
-    
         <section class="playground-panel">
             <div class="playground-panel-heading"><div><h2>Blade usage</h2><p>Copy this snippet into your Laravel Blade view.</p></div><button class="playground-copy" type="button" data-copy-target="blade-snippet">Copy code</button></div>
             <pre class="playground-code"><code id="blade-snippet">{{ $componentData['snippet'] }}</code></pre>
