@@ -1,3 +1,4 @@
+@import '../../vendor/reusable-admin-ui/framework/resources/css/admin-ui.css';
 @import 'tailwindcss';
 @import './playground.css';
 @import './vendor/admin-ui/pagination.css';
