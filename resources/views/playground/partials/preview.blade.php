@@ -2,6 +2,9 @@
     @case('button')
         <div class="playground-preview-row"><x-admin-ui::button variant="primary">Primary action</x-admin-ui::button><x-admin-ui::button variant="secondary">Secondary</x-admin-ui::button><x-admin-ui::button variant="success" appearance="outline">Outline</x-admin-ui::button><x-admin-ui::button variant="danger" appearance="soft">Delete</x-admin-ui::button></div>
         @break
+    @case('input-outlined')
+        <div class="playground-preview-form"><x-admin-ui::input-outlined name="demo_outlined_email" type="email" label="Email address" value="alex@example.com" help="This is the outlined input variant." /></div>
+        @break
     @case('input')
         <div class="playground-preview-form"><x-admin-ui::input name="demo_email" type="email" label="Email address" placeholder="name@example.com" value="hello@example.com" help="We'll never share your email." /></div>
         @break
@@ -26,6 +29,15 @@
     @case('input-group')
         <div class="playground-preview-form"><x-admin-ui::input-group><x-slot:prepend>https://</x-slot:prepend><x-admin-ui::input name="demo_url" placeholder="yourwebsite.com" /></x-admin-ui::input-group></div>
         @break
+    @case('badge-neutral')
+        <div class="playground-preview-row"><x-admin-ui::badge variant="neutral">Neutral</x-admin-ui::badge><x-admin-ui::badge variant="neutral" appearance="outline">Outline</x-admin-ui::badge></div>
+        @break
+    @case('badge-success')
+        <div class="playground-preview-row"><x-admin-ui::badge variant="success" dot>Success</x-admin-ui::badge><x-admin-ui::badge variant="success" appearance="solid">Completed</x-admin-ui::badge></div>
+        @break
+    @case('badge-warning')
+        <div class="playground-preview-row"><x-admin-ui::badge variant="warning" dot>Warning</x-admin-ui::badge><x-admin-ui::badge variant="warning" appearance="outline">Pending</x-admin-ui::badge></div>
+        @break
     @case('badge')
         <div class="playground-preview-row"><x-admin-ui::badge variant="success" dot>Active</x-admin-ui::badge><x-admin-ui::badge variant="warning">Pending</x-admin-ui::badge><x-admin-ui::badge variant="danger">Failed</x-admin-ui::badge><x-admin-ui::badge variant="info">Information</x-admin-ui::badge></div>
         @break
@@ -35,7 +47,7 @@
     @case('pill')
         <div class="playground-preview-row"><x-admin-ui::pill variant="success" dot>Published</x-admin-ui::pill><x-admin-ui::pill variant="warning" dot>In review</x-admin-ui::pill></div>
         @break
-    @case('form-card')
+    @case('from-card')
         <div class="playground-preview-form"><x-admin-ui::from-card title="Personal information" subtitle="Your basic account details"><x-admin-ui::input name="demo_name" label="Full name" value="Alex Morgan" /></x-admin-ui::from-card></div>
         @break
     @case('stat-card')
@@ -127,6 +139,14 @@
             <x-admin-ui::dropdown-item danger>Delete record</x-admin-ui::dropdown-item>
         </div>
         @break
+    @case('header')
+        <div class="w-100"><x-admin-ui::header title="Team overview" subtitle="Workspace activity" profile-name="Alex Morgan" profile-role="Administrator" profile-initials="AM" /></div>
+        @break
+    @case('sidebar')
+        <div class="w-100" style="min-height:360px;max-width:280px;border:1px solid #e6ebf0;border-radius:10px;overflow:hidden;background:#f8fafc">
+            <x-admin-ui::sidebar :sections="[['label' => 'WORKSPACE', 'items' => [['label' => 'Overview', 'icon' => 'stroke-home', 'url' => '#overview', 'active' => true], ['label' => 'Members', 'icon' => 'stroke-user', 'url' => '#members'], ['label' => 'Settings', 'icon' => 'stroke-settings', 'url' => '#settings']]]]" brand-name="Demo Workspace" brand-url="#overview" />
+        </div>
+        @break
     @case('heading')
         <div><x-admin-ui::heading level="2">Section heading</x-admin-ui::heading><x-admin-ui::heading level="4" weight="medium">Subheading example</x-admin-ui::heading></div>
         @break
@@ -140,14 +160,14 @@
         <div class="alert alert-light mb-0"><strong>Page shell component.</strong><p class="mb-0 mt-2">The layout component wraps a complete page and provides the sidebar, header, content and footer slots. This Playground itself is rendered inside that layout.</p></div>
         @break
     @case('list')
-        <x-admin-ui::list appearance="divided" marker="bullet">
+        <x-admin-ui::list appearance="divided" marker="bullet" gap="md">
             <x-admin-ui::list-item title="Account created" description="Your workspace is ready." meta="Today" />
             <x-admin-ui::list-item title="Profile updated" description="Your contact details were saved." meta="Yesterday" />
             <x-admin-ui::list-item title="Password changed" description="Your account security was updated." meta="2 days ago" />
         </x-admin-ui::list>
         @break
     @case('list-item')
-        <x-admin-ui::list appearance="bordered" marker="none">
+        <x-admin-ui::list appearance="bordered" marker="none" gap="md">
             <x-admin-ui::list-item title="New message received" description="A customer replied to your conversation." meta="2 min ago" />
         </x-admin-ui::list>
         @break
@@ -159,7 +179,20 @@
         <x-admin-ui::offcanvas id="playground-demo-offcanvas" title="Quick details" subtitle="Example offcanvas panel"><p>Use this panel for forms, details or secondary workflows.</p></x-admin-ui::offcanvas>
         @break
     @case('pagination')
-        <div class="alert alert-light mb-0">Pagination requires a Laravel paginator instance. See the Blade usage example for how to pass a paginated query result into this component.</div>
+        <div class="w-100"><x-admin-ui::pagination :paginator="$paginator" /></div>
+        @break
+    @case('otp-modal')
+        <div class="playground-preview-stack">
+            <p class="mb-0">The OTP modal is a global dialog partial. Open it to inspect its presentation; verification and resend actions are demo callbacks only.</p>
+            <div><x-admin-ui::button type="button" data-playground-open-otp>Open OTP dialog</x-admin-ui::button></div>
+        </div>
+        @break
+    @case('status-dialog')
+        <div class="playground-preview-row">
+            <x-admin-ui::button type="button" data-playground-status="success">Success</x-admin-ui::button>
+            <x-admin-ui::button type="button" variant="danger" data-playground-status="failed">Failed</x-admin-ui::button>
+            <x-admin-ui::button type="button" variant="warning" data-playground-status="warning">Warning</x-admin-ui::button>
+        </div>
         @break
     @case('pin-input')
         <div class="playground-preview-form"><x-admin-ui::pin-input name="demo_pin" label="Enter transaction PIN" description="Enter the 6-digit PIN to continue." :length="6" /></div>
@@ -193,6 +226,12 @@
         @break
     @case('table-toolbar')
         <x-admin-ui::table-toolbar><x-slot:heading>Orders</x-slot:heading><x-slot:description>Manage recent orders</x-slot:description><x-slot:actions><x-admin-ui::button variant="primary" size="sm">Add order</x-admin-ui::button></x-slot:actions></x-admin-ui::table-toolbar>
+        @break
+    @case('rich-text-editor')
+        <div class="playground-preview-form">
+            <x-admin-ui::rich-text-editor name="demo_article_body" label="Article body" :height="220" placeholder="Write a sample article..." />
+            <p class="small text-muted mt-2 mb-0">Image upload is intentionally not enabled in this demo because no host upload endpoint is configured.</p>
+        </div>
         @break
     @case('text')
         <div class="d-flex flex-column gap-2"><x-admin-ui::text>Regular body text</x-admin-ui::text><x-admin-ui::text size="sm" color="muted">Muted supporting text</x-admin-ui::text><x-admin-ui::text weight="semibold">Emphasized text</x-admin-ui::text></div>
