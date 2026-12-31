@@ -11,12 +11,12 @@ Route::get('/playground', function () {
 })->name('playground.index');
 
 Route::get('/playground/components/{slug}', function (string $slug) {
-    $component = config("playground.components.{$slug}");
+    $componentData = config("playground.components.{$slug}");
 
-    abort_unless($component, 404);
+    abort_unless($componentData, 404);
 
     return view('playground.show', [
-        'component' => $component,
+        'componentData' => $componentData,
         'slug' => $slug,
     ]);
 })->name('playground.components.show');
