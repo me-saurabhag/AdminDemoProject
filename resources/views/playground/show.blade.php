@@ -82,6 +82,36 @@
                     </div>
                 @endif
             </section>
+
+            <section class="playground-panel">
+                <div class="playground-panel-heading"><div><h2>JavaScript integration</h2><p>Access the rendered elements and listen for accordion state changes.</p></div><button class="playground-copy" type="button" data-copy-target="accordion-js-snippet">Copy code</button></div>
+                <pre class="playground-code"><code id="accordion-js-snippet">@if ($slug === 'accordion')
+const accordion = document.getElementById('account-sections');
+
+// Read the container mode and locate its items.
+console.log(accordion?.dataset.raiAccordionMode);
+const items = accordion?.querySelectorAll('[data-rai-accordion-item]');
+
+// Listen for open/close changes bubbling from accordion items.
+accordion?.addEventListener('rai:accordion:toggle', (event) => {
+    console.log('Changed item:', event.target);
+    console.log('Is open:', event.detail.open);
+});
+@else
+// The item ID is used to generate trigger and panel IDs.
+const trigger = document.getElementById('account-information-trigger');
+const panel = document.getElementById('account-information-panel');
+
+console.log('Expanded:', trigger?.getAttribute('aria-expanded') === 'true');
+console.log('Panel:', panel);
+
+// The event is dispatched on the item and bubbles.
+trigger?.closest('[data-rai-accordion-item]')?.addEventListener('rai:accordion:toggle', (event) => {
+    console.log('Is open:', event.detail.open);
+});
+@endif</code></pre>
+                <div class="playground-note"><strong>Event:</strong> <code>rai:accordion:toggle</code> bubbles from the changed item and provides <code>event.detail.open</code> as a boolean. The Framework handles click interaction; no manual initialization is required.</div>
+            </section>
         @endif
 
         <section class="playground-panel">
@@ -89,6 +119,7 @@
             <pre class="playground-code"><code id="blade-snippet">{{ $componentData['snippet'] }}</code></pre>
         </section>
 
+        @unless (in_array($slug, ['accordion', 'accordion-item'], true))
         @php($metadata = $componentData['metadata'] ?? [])
         <section class="playground-panel">
             <div class="playground-panel-heading"><div><h2>Properties & API</h2><p>Properties are taken from the component's Blade source.</p></div></div>
@@ -126,5 +157,6 @@
                 @endif
             @endforeach
         </section>
+        @endunless
     </div>
 </x-playground.shell>
