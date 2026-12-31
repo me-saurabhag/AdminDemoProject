@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './vendor/admin-ui/admin-ui.css';
 @import './playground.css';
 @import './home.css';
 @import './documentation.css';
