@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\\Pagination\\LengthAwarePaginator;
-use Illuminate\\Support\\Facades\\Route;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
