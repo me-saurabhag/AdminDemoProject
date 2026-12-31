@@ -1,89 +1,48 @@
 @props([
-    'title' => 'Component Library',
+    'title' => 'Documentation',
     'activeSlug' => null,
 ])
 
 @php
     $catalog = config('playground.components', []);
     $groupedComponents = collect($catalog)->groupBy('group', preserveKeys: true);
-
-    $sidebarItems = [[
-        'label' => 'All Components',
-        'icon' => 'stroke-grid',
-        'url' => route('playground.index'),
-        'active' => request()->routeIs('playground.index'),
-    ]];
-
-    foreach ($groupedComponents as $group => $components) {
-        $children = [];
-
-        foreach ($components as $slug => $component) {
-            $children[] = [
-                'label' => $component['name'],
-                'icon' => 'stroke-circle',
-                'url' => route('playground.components.show', ['slug' => $slug]),
-                'active' => $activeSlug === $slug,
-            ];
-        }
-
-        $sidebarItems[] = [
-            'label' => $group,
-            'icon' => match ($group) {
-                'Actions' => 'stroke-zap',
-                'Dashboard' => 'stroke-bar-chart-2',
-                'Feedback' => 'stroke-message-circle',
-                'Forms' => 'stroke-edit-3',
-                'Layout' => 'stroke-layout',
-                'Lists & Tables' => 'stroke-list',
-                'Navigation' => 'stroke-navigation',
-                'Typography' => 'stroke-type',
-                'Uploads & Identity' => 'stroke-upload-cloud',
-                'Utilities' => 'stroke-settings',
-                default => 'stroke-folder',
-            },
-            'children' => $children,
-        ];
-    }
-
-    $dialogItems = [];
-    foreach (config('playground.documentation.dialogs', []) as $slug => $dialog) {
-        $dialogItems[] = [
-            'label' => $dialog['name'],
-            'icon' => 'stroke-message-square',
-            'url' => route('playground.dialogs.show', ['slug' => $slug]),
-            'active' => request()->routeIs('playground.dialogs.show') && request()->route('slug') === $slug,
-        ];
-    }
-    if ($dialogItems !== []) {
-        $sidebarItems[] = ['label' => 'Dialogs', 'icon' => 'stroke-message-square', 'children' => $dialogItems];
-    }
-
-    $sidebarSections = [[
-        'label' => 'COMPONENT LIBRARY',
-        'items' => $sidebarItems,
-    ]];
+    $isIndex = request()->routeIs('playground.index');
+    $isDialog = request()->routeIs('playground.dialogs.show');
 @endphp
 
-<x-admin-ui::layout :title="$title">
-    <x-slot:sidebar>
-        <x-admin-ui::sidebar
-            :sections="$sidebarSections"
-            brand-name="Admin UI Playground"
-            :brand-url="route('playground.index')"
-        />
-    </x-slot:sidebar>
-
-    <x-slot:header>
-        <x-admin-ui::header
-            :title="$title"
-            subtitle="Reusable Admin UI Framework"
-            profile-name="Developer"
-            profile-role="Workspace"
-        />
-    </x-slot:header>
-
-    {{ $slot }}
-
+<x-layouts.public :title="$title.' · Reusable Admin UI Documentation'">
+    <div class="rai-docs-layout">
+        <aside class="rai-docs-sidebar" aria-label="Documentation navigation">
+            <div class="rai-docs-sidebar__heading">DOCUMENTATION</div>
+            <a class="rai-docs-nav-link {{ $isIndex ? 'is-active' : '' }}" href="{{ route('playground.index') }}" @if($isIndex) aria-current="page" @endif>
+                <span aria-hidden="true">▦</span> Overview & Components
+            </a>
+            @foreach ($groupedComponents as $group => $components)
+                <div class="rai-docs-nav-group">
+                    <div class="rai-docs-nav-group__title">{{ $group }}</div>
+                    @foreach ($components as $slug => $component)
+                        <a class="rai-docs-nav-link rai-docs-nav-link--child {{ $activeSlug === $slug ? 'is-active' : '' }}" href="{{ route('playground.components.show', ['slug' => $slug]) }}" @if($activeSlug === $slug) aria-current="page" @endif>
+                            {{ $component['name'] }}
+                        </a>
+                    @endforeach
+                </div>
+            @endforeach
+            @php($dialogs = config('playground.documentation.dialogs', []))
+            @if (!empty($dialogs))
+                <div class="rai-docs-nav-group">
+                    <div class="rai-docs-nav-group__title">Dialogs</div>
+                    @foreach ($dialogs as $slug => $dialog)
+                        <a class="rai-docs-nav-link rai-docs-nav-link--child {{ $isDialog && request()->route('slug') === $slug ? 'is-active' : '' }}" href="{{ route('playground.dialogs.show', ['slug' => $slug]) }}" @if($isDialog && request()->route('slug') === $slug) aria-current="page" @endif>
+                            {{ $dialog['name'] }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+        </aside>
+        <div class="rai-docs-content">
+            {{ $slot }}
+        </div>
+    </div>
     @include('admin-ui::dialogs.otp-modal')
     @include('admin-ui::dialogs.status-dialog')
-</x-admin-ui::layout>
+</x-layouts.public>
