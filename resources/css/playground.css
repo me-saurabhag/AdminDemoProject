@@ -34,3 +34,22 @@
 .playground-code{overflow:auto;margin:0;padding:20px 22px;background:#172334;color:#e2eaf3;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
 @media(max-width:1000px){.playground-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.playground-page{padding:20px 15px 40px}.playground-grid{grid-template-columns:1fr}.playground-toolbar{align-items:flex-start;flex-direction:column}.playground-heading h1{font-size:23px}.playground-stat-grid{grid-template-columns:1fr}.playground-preview{padding:20px 14px}}
+
+
+/* Accordion documentation examples */
+.playground-preview--component{align-items:stretch;justify-content:center}
+.playground-accordion-preview{width:min(760px,100%);margin:0 auto}
+.playground-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;padding:4px 22px 22px}
+.playground-example{min-width:0;padding:20px 0;border-bottom:1px solid #edf0f3}
+.playground-example h3{margin:0 0 5px;color:#263548;font-size:13px;font-weight:700}
+.playground-example>p{margin:0 0 14px;color:#8792a1;font-size:11px}
+.playground-example .rai-accordion{width:100%}
+.playground-table-wrap{overflow-x:auto}
+.playground-api-table{width:100%;border-collapse:collapse;font-size:12px}
+.playground-api-table th,.playground-api-table td{padding:12px 14px;border-bottom:1px solid #edf0f3;text-align:left;vertical-align:top}
+.playground-api-table th{color:#526174;background:#fafbfd;font-weight:700;white-space:nowrap}
+.playground-api-table td{color:#526174;line-height:1.55}
+.playground-api-table code,.playground-note code{padding:2px 5px;border-radius:4px;background:#f1f4f7;color:#263548;font-size:11px}
+.playground-note{padding:14px 18px;border-top:1px solid #edf0f3;color:#657386;font-size:12px;line-height:1.6}
+.playground-note strong{color:#263548}
+@media(max-width:760px){.playground-examples{grid-template-columns:1fr;padding:0 16px 16px}.playground-api-table{min-width:680px}.playground-code{max-width:100%;white-space:pre;overflow-x:auto}}
