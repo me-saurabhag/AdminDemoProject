@@ -1,4 +1,4 @@
-<x-admin-ui::layout :title="$component['name'].' · Component Playground'">
+<x-admin-ui::layout :title="$componentData['name'].' · Component Playground'">
     <x-slot:sidebar>
         <x-admin-ui::sidebar :sections="[['label' => 'PLAYGROUND', 'items' => [['label' => 'All components', 'url' => route('playground.index'), 'icon' => 'grid']]]]" brand-name="Admin UI" brand-url="{{ route('playground.index') }}" />
     </x-slot:sidebar>
@@ -9,7 +9,7 @@
     <div class="playground-page">
         <a class="playground-back" href="{{ route('playground.index') }}">← All components</a>
         <div class="playground-heading playground-heading--detail">
-            <div><span class="playground-eyebrow">{{ $component['group'] }}</span><h1>{{ $component['name'] }}</h1><p>{{ $component['description'] }}</p></div>
+            <div><span class="playground-eyebrow">{{ $componentData['group'] }}</span><h1>{{ $componentData['name'] }}</h1><p>{{ $componentData['description'] }}</p></div>
         </div>
 
         <section class="playground-panel">
@@ -121,7 +121,7 @@ trigger?.closest('[data-rai-accordion-item]')?.addEventListener('rai:accordion:t
 
         <section class="playground-panel">
             <div class="playground-panel-heading"><div><h2>Blade usage</h2><p>Copy this complete example into your Laravel Blade view.</p></div><button class="playground-copy" type="button" data-copy-target="blade-snippet">Copy code</button></div>
-            <pre class="playground-code"><code id="blade-snippet">{{ $component['snippet'] }}</code></pre>
+            <pre class="playground-code"><code id="blade-snippet">{{ $componentData['snippet'] }}</code></pre>
         </section>
     </div>
 </x-admin-ui::layout>
