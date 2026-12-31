@@ -13,8 +13,8 @@ Route::get('/playground', function () {
 })->name('playground.index');
 
 Route::get('/playground/components/{slug}', function (string $slug) {
-    $component = config("playground.components.{$slug}");
-    abort_unless($component, 404);
+    $componentData = config("playground.components.{$slug}");
+    abort_unless($componentData, 404);
 
     $page = max(1, (int) request()->query('page', 1));
     $sampleRecords = collect(range(1, 42))->map(fn (int $number) => [
@@ -30,7 +30,7 @@ Route::get('/playground/components/{slug}', function (string $slug) {
     );
 
     return view('playground.show', [
-        'componentData' => $component,
+        'componentData' => $componentData,
         'slug' => $slug,
         'paginator' => $paginator,
     ]);
