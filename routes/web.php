@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\Route;
+use Illuminate\\Pagination\\LengthAwarePaginator;
+use Illuminate\\Support\\Facades\\Route;
 
-Route::redirect('/', '/playground');
+Route::view('/', 'home')->name('home');
 
 Route::get('/playground', function () {
     return view('playground.index', [
