@@ -61,15 +61,28 @@
         @break
 
     @case('accordion')
-        <x-admin-ui::accordion mode="single" appearance="bordered">
-            <x-admin-ui::accordion-item title="Account information" open>Manage your name, email address and profile details from this section.</x-admin-ui::accordion-item>
-            <x-admin-ui::accordion-item title="Security settings">Update your password and two-factor authentication settings.</x-admin-ui::accordion-item>
-        </x-admin-ui::accordion>
+        <div class="playground-accordion-preview">
+            <x-admin-ui::accordion id="preview-account-accordion" mode="single" appearance="bordered">
+                <x-admin-ui::accordion-item id="preview-account-information" title="Account information" open>
+                    Manage your name, email address and profile details from this section.
+                </x-admin-ui::accordion-item>
+                <x-admin-ui::accordion-item id="preview-security-settings" title="Security settings">
+                    Update your password and two-factor authentication settings.
+                </x-admin-ui::accordion-item>
+                <x-admin-ui::accordion-item id="preview-notifications" title="Notification preferences">
+                    Choose which product and account notifications should be delivered.
+                </x-admin-ui::accordion-item>
+            </x-admin-ui::accordion>
+        </div>
         @break
     @case('accordion-item')
-        <x-admin-ui::accordion mode="single" appearance="bordered">
-            <x-admin-ui::accordion-item title="What is this component?" open>This is an accordion item. Click the heading to expand or collapse its content.</x-admin-ui::accordion-item>
-        </x-admin-ui::accordion>
+        <div class="playground-accordion-preview">
+            <x-admin-ui::accordion id="preview-item-parent" mode="multiple" appearance="bordered">
+                <x-admin-ui::accordion-item id="preview-standalone-item" title="What is this component?" open>
+                    This is an accordion item. Click its heading to expand or collapse this content.
+                </x-admin-ui::accordion-item>
+            </x-admin-ui::accordion>
+        </div>
         @break
     @case('button-primary')
         <div class="playground-preview-row"><x-admin-ui::button-primary>Save changes</x-admin-ui::button-primary><x-admin-ui::button-primary size="sm">Small button</x-admin-ui::button-primary><x-admin-ui::button-primary disabled>Disabled</x-admin-ui::button-primary></div>
