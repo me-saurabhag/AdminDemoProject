@@ -43,4 +43,50 @@ document.addEventListener('DOMContentLoaded', () => {
         const remove = event.target.closest('[data-rai-tag-remove]');
         if (remove) remove.closest('.rai-tag')?.remove();
     });
+    document.addEventListener('click', (event) => {
+        const otpTrigger = event.target.closest('[data-playground-open-otp]');
+        if (otpTrigger) {
+            const OtpManager = window.AdminUiOtpManager;
+            if (!OtpManager) {
+                window.alert('OTP controller is not available. Publish the admin-ui-core assets and rebuild Vite assets.');
+                return;
+            }
+
+            try {
+                const manager = window.playgroundOtpManager || new OtpManager({ otpLength: 6, timer: 8 });
+                window.playgroundOtpManager = manager;
+                manager.open({
+                    title: 'Demo OTP verification',
+                    subtitle: 'Enter any 6 digits to inspect the dialog',
+                    mobile: '+91 98765 43210',
+                    timer: 8,
+                    onVerify: async () => {},
+                    onResend: async () => {},
+                    onError: (message) => window.alert(message),
+                });
+            } catch (error) {
+                window.alert(error.message);
+            }
+            return;
+        }
+
+        const statusTrigger = event.target.closest('[data-playground-status]');
+        if (statusTrigger) {
+            const StatusDialog = window.AdminUiStatusDialog;
+            if (!StatusDialog) {
+                window.alert('Status dialog controller is not available. Publish the admin-ui-core assets and rebuild Vite assets.');
+                return;
+            }
+            const type = statusTrigger.dataset.playgroundStatus;
+            const examples = {
+                success: { title: 'Changes saved', message: 'The demo status dialog is working.' },
+                failed: { title: 'Example failure', message: 'This is a presentation-only failure state.' },
+                warning: { title: 'Confirm action', message: 'This warning dialog demonstrates its secondary action.', onYes: () => {}, onCancel: () => {} },
+                pending: { title: 'Request pending', message: 'This is a presentation-only pending state.' },
+                location: { title: 'Location permission', message: 'This is a presentation-only location state.' },
+            };
+            StatusDialog[type]?.(examples[type]);
+        }
+    });
+
 });

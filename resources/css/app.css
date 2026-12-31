@@ -1,8 +1,12 @@
 @import 'tailwindcss';
 @import './playground.css';
+@import './home.css';
+@import './documentation.css';
 @import './vendor/admin-ui/pagination.css';
 @import './vendor/admin-ui/pin-input.css';
 @import './vendor/admin-ui/offcanvas.css';
+@import './vendor/admin-ui/otp-dialog.css';
+@import './vendor/admin-ui/status-dialog.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
