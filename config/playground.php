@@ -266,15 +266,6 @@ foreach ($components as $slug => &$component) {
 }
 unset($component);
 
-foreach ($components as $slug => &$component) {
-    $component['metadata'] = $componentMetadata[$slug] ?? [
-        'props' => [],
-        'slots' => [],
-        'metadata_status' => 'No explicit props declared; inspect the component description and slots below.',
-    ];
-}
-unset($component);
-
 return [
     'components' => $components,
     'documentation' => [
