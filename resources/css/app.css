@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './playground.css';
+@import './home.css';
 @import './vendor/admin-ui/pagination.css';
 @import './vendor/admin-ui/pin-input.css';
 @import './vendor/admin-ui/offcanvas.css';
