@@ -43,6 +43,4 @@
             {{ $slot }}
         </div>
     </div>
-    @include('admin-ui::dialogs.otp-modal')
-    @include('admin-ui::dialogs.status-dialog')
 </x-layouts.public>
